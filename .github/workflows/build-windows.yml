@@ -1,0 +1,30 @@
+name: build-windows
+
+on:
+  workflow_dispatch:          # запуск вручную из вкладки Actions
+  push:
+    tags: ["v*"]              # или автоматически при теге vX.Y.Z
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Get code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install PySide6 pyinstaller
+
+      - name: Build exe
+        run: pyinstaller Eublefar.spec --noconfirm --clean
+
+      - name: Upload build
+        uses: actions/upload-artifact@v4
+        with:
+          name: Eublefar-windows
+          path: dist/Eublefar
