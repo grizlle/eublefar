@@ -13,12 +13,14 @@ if IS_MAC and os.path.exists("icon.icns"):
     ICON = "icon.icns"
 
 binaries, datas, hiddenimports = [], [("sprites", "sprites")], []
+pkgs = ["pynput"]
 if IS_MAC:
-    for pkg in ("objc", "AppKit", "Foundation"):
-        d, b, h = collect_all(pkg)
-        datas += d
-        binaries += b
-        hiddenimports += h + [pkg]
+    pkgs += ["objc", "AppKit", "Foundation", "Quartz"]
+for pkg in pkgs:
+    d, b, h = collect_all(pkg)
+    datas += d
+    binaries += b
+    hiddenimports += h + [pkg]
 
 a = Analysis(
     ["main.py"],

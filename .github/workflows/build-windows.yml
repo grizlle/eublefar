@@ -1,9 +1,9 @@
 name: build-windows
 
 on:
-  workflow_dispatch:          # запуск вручную из вкладки Actions
+  workflow_dispatch:
   push:
-    tags: ["v*"]              # или автоматически при теге vX.Y.Z
+    tags: ["v*"]
 
 jobs:
   build:
@@ -18,7 +18,7 @@ jobs:
           python-version: "3.12"
 
       - name: Install dependencies
-        run: pip install PySide6 pyinstaller
+        run: pip install PySide6 pynput pyinstaller
 
       - name: Build exe
         run: pyinstaller Eublefar.spec --noconfirm --clean
